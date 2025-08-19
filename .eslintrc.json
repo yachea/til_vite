@@ -18,7 +18,9 @@
   // rules 는 필요한 경우 추가
   "rules": {
     "react/react-in-jsx-scope": "off",
+    "no-unused-vars": "warn",
     "react-hooks/exhaustive-deps": "off",
+    "react/prop-types": "off",
     "react-refresh/only-export-components": [
       "warn",
       { "allowConstantExport": true }
