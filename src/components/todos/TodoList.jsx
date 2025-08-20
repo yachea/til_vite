@@ -1,45 +1,13 @@
-import React, { useState } from "react";
+import { useTodos } from "../../contexts/todos/useTodos";
 import TodoItem from "./TodoItem";
 
-const TodoList = ({
-  todos,
-  editId,
-  setEditId,
-  handleTodoEdit,
-  handleTodoDelete,
-  handleTodoToggle,
-}) => {
+const TodoList = ({ editId, onEndEdit, onStartEdit }) => {
   // js자리
-  // 어느 id 를 편집중인지 보관
-  //   const [editId, setEditId] = useState(null);
-  // 현재 편집을 시작했는지
-  const onEdit = id => {
-    console.log("현재 편집 중인 ID: ", id);
-    setEditId(id);
-  };
-  // 현재 편집을 취소했는지
-  const onCancel = () => {
-    setEditId(null);
-  };
-  // 현재 편집을 완료하고 저장했는지
-  const onSaveEdit = (id, newTitle) => {
-    handleTodoEdit(id, newTitle);
-    setEditId(null);
-  };
-  // 누가 toggle 했는지 처리
-  const onToggle = id => {
-    handleTodoToggle(id);
-    if (editId === id) {
-      setEditId(null);
-    }
-  };
-  // 삭제 했을 때
-  const onDelete = id => {
-    handleTodoDelete(id);
-    if (editId === id) {
-      setEditId(null);
-    }
-  };
+
+  // TodoContext 에 있는 valude 에 있는 것을 가져옴.
+  const { todos } = useTodos();
+
+  // 오로지 하나만 편집이 가능하도록 ID를 저장해줌.
 
   // jsx 자리
   return (
@@ -47,17 +15,15 @@ const TodoList = ({
       <h2>할일 목록</h2>
       <div>
         <ul>
+          {/* value에있는 todos를 가져와서 정상작동함. */}
           {todos.map(item => (
             <TodoItem
               key={item.id}
               todo={item}
-              // 아래는 true 아니면 false 전달
-              isEdit={item.id === editId}
-              onEdit={onEdit}
-              onCancel={onCancel}
-              onSaveEdit={onSaveEdit}
-              onDelete={onDelete}
-              onToggle={onToggle}
+              //  하나만 편집이 가능하도록 구성
+              editId={editId}
+              onStartEdit={onStartEdit}
+              onEndEdit={onEndEdit}
             />
           ))}
         </ul>
