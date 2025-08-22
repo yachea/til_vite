@@ -1,12 +1,13 @@
 import { useTodos } from "../../contexts/todos/useTodos";
 import TodoItem from "./TodoItem";
 
-const TodoList = ({ editId, onEndEdit, onStartEdit }) => {
+const TodoList = () => {
   // js자리
 
   // TodoContext 에 있는 valude 에 있는 것을 가져옴.
   const { todos } = useTodos();
 
+  console.log(todos);
   // 오로지 하나만 편집이 가능하도록 ID를 저장해줌.
 
   // jsx 자리
@@ -22,14 +23,7 @@ const TodoList = ({ editId, onEndEdit, onStartEdit }) => {
         <ul className="space-y-2">
           {/* value에있는 todos를 가져와서 정상작동함. */}
           {todos.map(item => (
-            <TodoItem
-              key={item.id}
-              todo={item}
-              //  하나만 편집이 가능하도록 구성
-              editId={editId}
-              onStartEdit={onStartEdit}
-              onEndEdit={onEndEdit}
-            />
+            <TodoItem key={item.id} todo={item} />
           ))}
           {todos.length === 0 && (
             <li className="rounded-xl border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">

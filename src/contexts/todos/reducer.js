@@ -6,6 +6,7 @@ export function reducer(state, action) {
       // state에 initialState가 들어있다. action 에 도대체 뭐가 들어있길래 이 단어를 쓰는가...
       return { todos: [action.payload, ...state.todos] };
     case ACTIONS.EDIT:
+      console.log(action);
       return {
         todos: state.todos.map(item =>
           item.id === action.payload.id
@@ -25,6 +26,7 @@ export function reducer(state, action) {
             : item,
         ),
       };
+
     default:
       return state;
   }
