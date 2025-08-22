@@ -26,7 +26,7 @@ function TodoEditPage() {
       setTodo(result);
     }
   }, [id]);
-  console.log(id);
+ 
 
   if (!todo) {
     return <div>잘못된 아이디 입니다.</div>;

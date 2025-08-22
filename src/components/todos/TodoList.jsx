@@ -6,8 +6,6 @@ const TodoList = () => {
 
   // TodoContext 에 있는 valude 에 있는 것을 가져옴.
   const { todos } = useTodos();
-
-  console.log(todos);
   // 오로지 하나만 편집이 가능하도록 ID를 저장해줌.
 
   // jsx 자리
